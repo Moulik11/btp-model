@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Sora', system-ui, sans-serif;
+  background: #060a10;
+  color: #f0f0f0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 99px; }
+
+/* ── Input placeholder ── */
+input::placeholder { color: rgba(240,240,240,0.28); }
+input::-webkit-input-placeholder { color: rgba(240,240,240,0.28); }
+
+/* ── Number input — hide arrows ── */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* ── Range slider thumb ── */
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #00f2ff;
+  box-shadow: 0 0 8px rgba(0,242,255,0.6), 0 2px 6px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px rgba(0,242,255,0.8), 0 2px 8px rgba(0,0,0,0.5);
+}
+input[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #00f2ff;
+  box-shadow: 0 0 8px rgba(0,242,255,0.6);
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════════
+   PREDICT BUTTON
+   ══════════════════════════════════════════ */
+.predict-btn {
+  background: linear-gradient(135deg, rgba(0,242,255,0.13) 0%, rgba(0,170,255,0.07) 100%);
+  border: 1px solid rgba(0,242,255,0.38);
+  color: #00f2ff;
+  box-shadow: 0 0 24px rgba(0,242,255,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.predict-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,242,255,0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.predict-btn:hover {
+  box-shadow: 0 0 40px rgba(0,242,255,0.38), 0 0 80px rgba(0,242,255,0.1), inset 0 1px 0 rgba(255,255,255,0.12);
+  border-color: rgba(0,242,255,0.7);
+  transform: translateY(-1px);
+  color: #fff;
+}
+.predict-btn:hover::before { opacity: 1; }
+.predict-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 12px rgba(0,0,0,0.5);
+}
+.predict-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ══════════════════════════════════════════
+   RANK NUMBER
+   ══════════════════════════════════════════ */
+.rank-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+  background: linear-gradient(135deg, #ffffff 10%, #a0f4ff 55%, #00f2ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 28px rgba(0,242,255,0.5));
+}
+.rank-number.animate {
+  animation: rankReveal 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ══════════════════════════════════════════
+   CALCULATING BARS
+   ══════════════════════════════════════════ */
+.calc-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: #00f2ff;
+  animation: barUp 0.9s ease-in-out infinite;
+}
+.calc-bar:nth-child(1) { height: 18px; animation-delay: 0s; }
+.calc-bar:nth-child(2) { height: 30px; animation-delay: 0.15s; }
+.calc-bar:nth-child(3) { height: 22px; animation-delay: 0.3s; }
+.calc-bar:nth-child(4) { height: 36px; animation-delay: 0.45s; }
+.calc-bar:nth-child(5) { height: 16px; animation-delay: 0.6s; }
+
+/* ── Pulse rings ── */
+.pulse-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,242,255,0.2);
+  animation: pulseRing 3s ease-in-out infinite;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+}
+.pulse-ring-2 {
+  width: 220px; height: 220px;
+  border-color: rgba(0,242,255,0.08);
+  animation-delay: 1.2s;
+}
+
+/* ── Binary strip ── */
+.binary-strip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(0,242,255,0.07);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: scrollBinary 28s linear infinite;
+  user-select: none;
+}
+
+/* ── Field label ── */
+.field-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(240,240,240,0.38);
+}
+
+/* ── Card dot ── */
+.card-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #00f2ff;
+  box-shadow: 0 0 6px #00f2ff;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════════ */
+@keyframes rankReveal {
+  from { transform: scale(0.6) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
+@keyframes barUp {
+  0%,100% { transform: scaleY(0.35); opacity: 0.35; }
+  50%     { transform: scaleY(1);    opacity: 1; }
+}
+@keyframes pulseRing {
+  0%,100% { transform: translate(-50%,-50%) scale(1);    opacity: 0.5; }
+  50%     { transform: translate(-50%,-50%) scale(1.08); opacity: 0.15; }
+}
+@keyframes scrollBinary {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.25; }
+}
+
+/* Soft pulse on the "Predicted Rank" label — subtle opacity + letter-spacing drift */
+.rank-label-pulse {
+  animation: rankLabelPulse 2.4s ease-in-out infinite;
+}
+@keyframes rankLabelPulse {
+  0%,100% { opacity: 0.55; letter-spacing: 0.28em; }
+  50%     { opacity: 1;    letter-spacing: 0.32em; }
+}
+
+/* Loading stage text fades in each time it swaps */
+.loading-stage {
+  animation: stageFade 0.6s ease-in-out;
+}
+@keyframes stageFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
